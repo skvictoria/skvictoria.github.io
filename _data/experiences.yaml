@@ -8,7 +8,7 @@
   type: industry
   description:
     - "Developed an VLM-as-a-judge model for Amazon Merch on Demand to evaluate the quality of t-shirt designs."
-    - "First-authored a paper (under review) for enhancing visual modality utilization in VLMs."
+    - "Built GeoPID (ICLR 2027 accepted) for enhancing visual modality utilization in VLMs."
 
 
 - institution: Amazon
