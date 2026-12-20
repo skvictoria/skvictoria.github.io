@@ -1,6 +1,6 @@
 <div class="pub-entry">
 {% if project.image %}
-<div class="pub-thumb pub-thumb-project">{% assign plink = project.url | default: project.video | default: project.pdf %}{% if plink %}<a href="{{ plink }}">{% endif %}<img src="{{ project.image }}" alt="" loading="lazy">{% if plink %}</a>{% endif %}</div>
+<div class="pub-thumb pub-thumb-project">{% assign plink = project.url | default: project.video | default: project.pdf %}{% if project.youtube %}<iframe src="https://www.youtube-nocookie.com/embed/{{ project.youtube }}?autoplay=1&mute=1&loop=1&playlist={{ project.youtube }}&controls=0&modestbranding=1&playsinline=1&rel=0" title="{{ project.title }}" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" allowfullscreen></iframe>{% else %}{% if plink %}<a href="{{ plink }}">{% endif %}{% if project.video-file %}<video src="{{ project.video-file }}" poster="{{ project.image }}" autoplay muted loop playsinline preload="metadata"></video>{% else %}<img src="{{ project.image }}" alt="" loading="lazy">{% endif %}{% if plink %}</a>{% endif %}{% endif %}</div>
 {% endif %}
 <div class="pub-body">
 

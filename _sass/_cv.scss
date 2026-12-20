@@ -110,29 +110,29 @@
 	color: $silver !important;
 }
 
-// Each publication / patent / book / project: a large figure on the left, text on the right
+// Each publication / patent / book / project: a large figure on the left, text on the right.
+// The figure starts at the left edge of the Featured cards (page-start).
 .pub-entry {
-	grid-column: screen-start / text-end !important;
-	display: grid;
-	grid-template-columns: subgrid;
-	align-items: start;
+	grid-column: page-start / page-end !important;
+	display: flex;
+	align-items: flex-start;
+	gap: 1.5rem;
 }
 
 .pub-body {
-	grid-column: text;
-	grid-row: 1;
+	flex: 1;
+	min-width: 0;
 }
 
 .pub-thumb {
-	grid-column: screen-start / kicker-end;
-	grid-row: 1;
-	justify-self: end;
-	width: 100%;
-	max-width: 270px;
+	flex: 0 0 250px;
+	width: 250px;
 	margin-top: 0.2rem;
 }
 
-.pub-thumb img {
+.pub-thumb img,
+.pub-thumb video,
+.pub-thumb iframe {
 	display: block;
 	width: 100%;
 	aspect-ratio: 1.68;
@@ -142,6 +142,11 @@
 	border-radius: 0.4rem;
 	border: 1px solid rgba(214, 51, 132, 0.35);
 	background-color: white;
+}
+
+.pub-thumb iframe {
+	padding: 0;
+	background-color: black;
 }
 
 // Link-preview card under a Recent News item, pointing to a press article
@@ -195,7 +200,7 @@
 	color: $highlight-mutepink;
 }
 
-// Not enough room beside the text column on narrow screens: put the figure above the text
+// Narrow screens: put the figure above the text
 @media screen and (max-width: $homepage-pre-mobile) {
 	.pub-entry {
 		grid-column: text !important;
@@ -203,7 +208,7 @@
 	}
 
 	.pub-thumb {
-		justify-self: start;
+		width: 100%;
 		max-width: 360px;
 		margin: 0 0 0.5rem;
 	}

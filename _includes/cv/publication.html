@@ -6,7 +6,7 @@
 
 <div class="pub-entry">
 {% if pub.thumbnail %}
-<div class="pub-thumb"><a href="{{ pub.url }}"><img src="{{ pub.thumbnail }}" alt="" loading="lazy"></a></div>
+<div class="pub-thumb"><a href="{{ pub.url }}">{% if pub.thumbnail-video %}<video src="{{ pub.thumbnail-video }}" poster="{{ pub.thumbnail }}" autoplay muted loop playsinline preload="metadata"></video>{% else %}<img src="{{ pub.thumbnail }}" alt="" loading="lazy">{% endif %}</a></div>
 {% endif %}
 <div class="pub-body">
 

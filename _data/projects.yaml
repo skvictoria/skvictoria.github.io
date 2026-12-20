@@ -19,6 +19,7 @@
   where: Georgia Tech
   year: "Aug. 2024 — Apr. 2025"
   image: /images/cv-fig/darai.png
+  video-file: /images/cv-fig/darai.mp4
   url: https://alregib.ece.gatech.edu/software-and-datasets/darai-daily-activity-recordings-for-artificial-intelligence-and-machine-learning/
   description:
     - "Created a human activity dataset from scratch to support research on activity recognition and anticipation."
@@ -27,6 +28,7 @@
   where: Hyundai Motor Company
   year: "Feb. 2021 — Sep. 2023"
   image: /images/cv-fig/adas.jpg
+  youtube: 0W69PArCRMU
   video: https://youtu.be/0W69PArCRMU?si=g_cOS_jBW1i3Whz-
   description:
     - "Tested, integrated, and embedded our team's AI models and detection algorithms into NVIDIA chips."
