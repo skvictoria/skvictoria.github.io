@@ -1,0 +1,24 @@
+<div class="pub-entry">
+{% if project.image %}
+<div class="pub-thumb pub-thumb-project">{% assign plink = project.url | default: project.video | default: project.pdf %}{% if plink %}<a href="{{ plink }}">{% endif %}<img src="{{ project.image }}" alt="" loading="lazy">{% if plink %}</a>{% endif %}</div>
+{% endif %}
+<div class="pub-body">
+
+<div class="pub-title"><b>{{ project.title }}</b></div>
+
+<div><i>{{ project.where }}, {{ project.year }}</i></div>
+
+<div class="pub-misc">
+	{% if project.url %}<a href="{{ project.url }}"><i class="fas fa-link" aria-hidden="true"></i> Project</a>{% endif %}
+	{% if project.pdf %}<a href="{{ project.pdf }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF</a>{% endif %}
+	{% if project.video %}<a href="{{ project.video }}"><i class="fas fa-film" aria-hidden="true"></i> Video</a>{% endif %}
+</div>
+
+<ul class="cv-description">
+	{% for item in project.description %}
+	  <li>{{ item }}</li>
+	{% endfor %}
+</ul>
+</div>
+</div>
+<div class="cv-spacer"></div>

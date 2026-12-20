@@ -1,8 +1,10 @@
+<div class="pub-entry">
 {% if patent.icon %}
-<div class="pub-thumb pub-thumb-icon pub-thumb-patent"><img src="{{ patent.icon }}" alt="" loading="lazy"></div>
+<div class="pub-thumb pub-thumb-patent"><img src="{{ patent.icon }}" alt="" loading="lazy"></div>
 {% endif %}
+<div class="pub-body">
 
-<div{% if patent.icon %} class="pub-title"{% endif %}>{% if patent.icon %}<img class="pub-icon-inline" src="{{ patent.icon }}" alt="" loading="lazy">{% endif %}<b>{{ patent.title }}</b></div>
+<div class="pub-title"><b>{{ patent.title }}</b></div>
 
 <div>
 	{% for person in patent.authors %}
@@ -18,6 +20,8 @@
 	{% if patent.code %}
 		<i>{{ patent.code }}, {{ patent.year }}.<br></i>
 	{% endif %}
+</div>
+</div>
 </div>
 
 <div class="cv-spacer"></div>

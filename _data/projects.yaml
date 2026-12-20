@@ -1,0 +1,33 @@
+- title: "Can VLMs Understand Fine-grained Actions in Video?"
+  where: Georgia Tech
+  year: "Aug. 2025 — Present"
+  image: /images/cv-fig/proj-finegrained.png
+  description:
+    - "Fine-tuned the VLM's chain-of-thought process with reinforcement learning for fine-grained action anticipation."
+    - "Designing reinforcement learning algorithms for capturing fine-grained actions in video."
+
+- title: "Do Vision-Language-Action (VLA) Models Lack Basic Reasoning?"
+  where: Georgia Tech
+  year: "May 2025 — Aug. 2025"
+  image: /images/cv-fig/proj-vla.png
+  pdf: https://drive.google.com/file/d/12QuNw-sRrbsKot9Wjym1FjfflkV85GLg/view?usp=sharing
+  description:
+    - "Co-fine-tuned VLA models on a mixture of VQA and robotics datasets to improve reasoning capabilities."
+    - "Evaluated on downstream robotics tasks in the LIBERO evaluation suite, improving action accuracy."
+
+- title: "DARai: Human Action Activity Dataset"
+  where: Georgia Tech
+  year: "Aug. 2024 — Apr. 2025"
+  image: /images/cv-fig/darai.png
+  url: https://alregib.ece.gatech.edu/software-and-datasets/darai-daily-activity-recordings-for-artificial-intelligence-and-machine-learning/
+  description:
+    - "Created a human activity dataset from scratch to support research on activity recognition and anticipation."
+
+- title: "ADAS Production Car Development"
+  where: Hyundai Motor Company
+  year: "Feb. 2021 — Sep. 2023"
+  image: /images/cv-fig/adas.jpg
+  video: https://youtu.be/0W69PArCRMU?si=g_cOS_jBW1i3Whz-
+  description:
+    - "Tested, integrated, and embedded our team's AI models and detection algorithms into NVIDIA chips."
+    - "Rectified localization error and enhanced distance estimation using a single camera, slated for 2025 release."

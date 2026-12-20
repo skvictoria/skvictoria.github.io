@@ -1,9 +1,11 @@
+<div class="pub-entry">
 {% if book.icon %}
-<div class="pub-thumb pub-thumb-icon pub-thumb-book">{% if book.url %}<a href="{{ book.url }}">{% endif %}<img src="{{ book.icon }}" alt="" loading="lazy">{% if book.url %}</a>{% endif %}</div>
+<div class="pub-thumb pub-thumb-book">{% if book.url %}<a href="{{ book.url }}">{% endif %}<img src="{{ book.icon }}" alt="" loading="lazy">{% if book.url %}</a>{% endif %}</div>
 {% endif %}
+<div class="pub-body">
 
-<div{% if book.icon %} class="pub-title"{% endif %}>
-	{% if book.icon %}<img class="pub-icon-inline" src="{{ book.icon }}" alt="" loading="lazy">{% endif %}
+<div class="pub-title">
+	
 	{% if book.url %}
 		<a href="{{ book.url }}"><b>{{ book.title }}</b></a>
 	{% else %}
@@ -29,6 +31,8 @@
 
 <div class="cv-description">
 	{% if book.description %}{{ book.description }}{% endif %}
+</div>
+</div>
 </div>
 
 <div class="cv-spacer"></div>

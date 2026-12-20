@@ -89,6 +89,11 @@ title: Home
 {% include cv/book.html book=book %}
 {% endfor %}
 
+## Research Projects
+{% for project in site.data.projects %}
+{% include cv/project.html project=project %}
+{% endfor %}
+
 ## Work Experience
 {% for experience in site.data.experiences %}
 {% if experience.type == 'industry' %}

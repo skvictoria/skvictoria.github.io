@@ -110,41 +110,37 @@
 	color: $silver !important;
 }
 
-// Small teaser beside each publication, spanning its title/authors/venue/links rows
+// Each publication / patent / book / project: a large figure on the left, text on the right
+.pub-entry {
+	grid-column: screen-start / text-end !important;
+	display: grid;
+	grid-template-columns: subgrid;
+	align-items: start;
+}
+
+.pub-body {
+	grid-column: text;
+	grid-row: 1;
+}
+
 .pub-thumb {
-	grid-column: screen-start / kicker-end !important;
-	grid-row: span 4;
+	grid-column: screen-start / kicker-end;
+	grid-row: 1;
 	justify-self: end;
-	align-self: center;
-	width: 200px;
-}
-
-// SVG icons are square and read best smaller than the GIF teasers
-.pub-thumb-icon {
-	width: 90px;
-}
-
-// Patent entries have three rows (title, authors, number) and sit more tightly
-.pub-thumb.pub-thumb-patent {
-	grid-row: span 3;
-	width: 64px;
-}
-
-// Book entries have four rows (title, authors, publisher, ISBN)
-.pub-thumb.pub-thumb-book {
-	width: 64px;
-}
-
-.pub-thumb.pub-thumb-icon img {
-	border: none;
-	background-color: transparent;
+	width: 100%;
+	max-width: 270px;
+	margin-top: 0.2rem;
 }
 
 .pub-thumb img {
 	display: block;
 	width: 100%;
-	border-radius: 0.5rem;
-	border: 1px solid $black-05;
+	aspect-ratio: 1.68;
+	object-fit: contain;
+	padding: 4px;
+	box-sizing: border-box;
+	border-radius: 0.4rem;
+	border: 1px solid rgba(214, 51, 132, 0.35);
 	background-color: white;
 }
 
@@ -199,28 +195,17 @@
 	color: $highlight-mutepink;
 }
 
-// Inline copy of the icon, shown next to the title only on narrow screens
-.pub-icon-inline {
-	display: none;
-}
-
-// Not enough room beside the text column on narrow screens: move the icon next to the title
+// Not enough room beside the text column on narrow screens: put the figure above the text
 @media screen and (max-width: $homepage-pre-mobile) {
-	.pub-thumb {
-		display: none;
-	}
-
-	.pub-title {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-	}
-
-	.pub-icon-inline {
+	.pub-entry {
+		grid-column: text !important;
 		display: block;
-		flex: none;
-		width: 44px;
-		height: 44px;
+	}
+
+	.pub-thumb {
+		justify-self: start;
+		max-width: 360px;
+		margin: 0 0 0.5rem;
 	}
 }
 

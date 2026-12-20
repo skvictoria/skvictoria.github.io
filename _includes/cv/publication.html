@@ -4,12 +4,14 @@
 </div>
 {% endif %} -->
 
+<div class="pub-entry">
 {% if pub.thumbnail %}
-<div class="pub-thumb{% if pub.thumbnail contains ".svg" %} pub-thumb-icon{% endif %}"><a href="{{ pub.url }}"><img src="{{ pub.thumbnail }}" alt="" loading="lazy"></a></div>
+<div class="pub-thumb"><a href="{{ pub.url }}"><img src="{{ pub.thumbnail }}" alt="" loading="lazy"></a></div>
 {% endif %}
+<div class="pub-body">
 
-<div{% if pub.thumbnail %} class="pub-title"{% endif %}>
-{% if pub.thumbnail %}<img class="pub-icon-inline" src="{{ pub.thumbnail }}" alt="" loading="lazy">{% endif %}
+<div class="pub-title">
+
 {% if pub.url %}
 	<a href="{{ pub.url }}"><b>{{ pub.title }}</b></a>
 {% else %}
@@ -160,6 +162,8 @@
 	{% endif %}
 	
 {% endif %}
+</div>
+</div>
 </div>
 
 {% if pub.bibtex %}
