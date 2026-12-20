@@ -1,0 +1,30 @@
+\documentclass[border=4pt]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+\path[use as bounding box] (-0.2,-0.3) rectangle (7.8,3.7);
+% VQA bubble
+\node[draw=pk,fill=pkl,rounded corners=6pt,align=left,font=\scriptsize,text width=2.3cm] (q) at (1.2,2.6)
+ {\textbf{VQA:} Which object is left of the bowl?};
+% robot data
+\node[draw=gr,fill=bll,rounded corners=6pt,align=left,font=\scriptsize,text width=2.3cm] (r) at (1.2,0.9)
+ {\textbf{Robotics:} pick up the red block};
+% model
+\node[draw=bl,fill=bl,text=white,rounded corners=3pt,font=\bfseries,minimum width=1.3cm,minimum height=1.0cm,align=center] (m) at (3.65,1.75) {VLA};
+\draw[-{Latex},thick,gr] (q.east) -- (m.west);
+\draw[-{Latex},thick,gr] (r.east) -- (m.west);
+\node[font=\scriptsize,gr] at (3.65,0.95) {co-fine-tune};
+% robot arm
+\begin{scope}[shift={(5.1,0.2)}]
+ \fill[gr!60] (0,0) rectangle (2.5,0.15);
+ \fill[gr] (0.35,0.15) rectangle (0.85,0.45);
+ \draw[line width=5pt,gr!90,line cap=round] (0.6,0.45) -- (0.9,1.9) -- (1.9,1.55);
+ \fill[bl] (0.6,0.45) circle (0.13) (0.9,1.9) circle (0.13) (1.9,1.55) circle (0.11);
+ \draw[line width=2pt,gr] (1.85,1.45) -- (1.8,1.15) (1.98,1.45) -- (2.05,1.15);
+ \fill[red!75] (1.75,0.15) rectangle (2.1,0.5);
+ \fill[og] (0.95,0.15) arc (180:360:0.3 and 0.25) -- cycle;
+ \node[font=\scriptsize\bfseries,pk] at (1.25,2.35) {LIBERO};
+\end{scope}
+\draw[-{Latex},thick,gr] (m.east) -- (5.45,1.75);
+\end{tikzpicture}
+\end{document}

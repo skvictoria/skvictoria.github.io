@@ -1,0 +1,19 @@
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.callouts,positioning,calc}
+\usepackage[T1]{fontenc}\usepackage{tgheros}\renewcommand{\familydefault}{\sfdefault}
+\definecolor{pk}{RGB}{214,51,132}\definecolor{pkl}{RGB}{252,228,238}
+\definecolor{bl}{RGB}{31,111,209}\definecolor{bll}{RGB}{232,241,252}
+\definecolor{gr}{RGB}{120,130,140}\definecolor{og}{RGB}{243,156,61}\definecolor{gn}{RGB}{46,160,90}
+\definecolor{rd}{RGB}{226,75,75}\definecolor{pu}{RGB}{130,90,200}
+% reusable side-view car: \car{x}{y}{scale}{color}
+\newcommand{\car}[4]{\begin{scope}[shift={(#1,#2)},scale=#3]
+ \fill[#4] (0,0.18) -- (0,0.55) -- (0.35,0.6) -- (0.65,0.95) -- (1.45,0.95) -- (1.8,0.6) -- (2.2,0.52) -- (2.2,0.18) -- cycle;
+ \fill[white,opacity=0.85] (0.75,0.62) -- (0.88,0.86) -- (1.2,0.86) -- (1.2,0.62) -- cycle (1.28,0.62) -- (1.28,0.86) -- (1.42,0.86) -- (1.62,0.62) -- cycle;
+ \fill[black!80] (0.5,0.18) circle (0.2) (1.75,0.18) circle (0.2); \fill[gr!40] (0.5,0.18) circle (0.08) (1.75,0.18) circle (0.08);
+ \end{scope}}
+% top-view car: \tcar{x}{y}{rot}{color}
+\newcommand{\tcar}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]
+ \fill[#4,rounded corners=2pt] (-0.18,-0.32) rectangle (0.18,0.32);
+ \fill[white,opacity=0.8] (-0.13,0.08) rectangle (0.13,0.2) (-0.13,-0.2) rectangle (0.13,-0.12);
+ \end{scope}}
+\newcommand{\cam}[2]{\fill[black!70,rounded corners=1pt] (#1-0.12,#2-0.08) rectangle (#1+0.12,#2+0.08); \fill[bl!50] (#1,#2) circle (0.045);}

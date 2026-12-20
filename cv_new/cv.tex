@@ -1,0 +1,288 @@
+\documentclass[11pt,letterpaper,sans]{moderncv}
+\moderncvstyle{classic}
+\moderncvcolor{red}
+
+% compile with lualatex (fontspec)
+\usepackage{fontspec}
+\setsansfont{TeX Gyre Heros}
+\setmainfont{TeX Gyre Heros}
+\renewcommand{\familydefault}{\sfdefault}
+\newfontfamily\cinzel{Cinzel.ttf}[Path=./fonts/, BoldFont=Cinzel.ttf, BoldFeatures={RawFeature={+axis={wght=800}}}]
+\usepackage[scale=0.86,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\graphicspath{{fig/}}
+
+% ---------- pink palette ----------
+\definecolor{cvpink}{RGB}{214,51,132}     % main accent
+\definecolor{cvpinkdark}{RGB}{160,30,95}  % links, oral badge
+\definecolor{cvpinklight}{RGB}{252,228,238}
+\definecolor{cvgray}{RGB}{90,90,90}
+\colorlet{color1}{cvpink}\colorlet{color2}{cvgray}
+\colorlet{hintstylecolor}{cvgray}\colorlet{sectioncolor}{cvpink}\colorlet{bodyrulecolor}{cvpink}\colorlet{subsectioncolor}{cvpink}
+
+% wide left column so the figures are large and easy to see
+\setlength{\hintscolumnwidth}{4.4cm}
+
+% ---------- section style: full-width title with a rule running to the right ----------
+\makeatletter
+\renewcommand{\section}[1]{%
+  \par\addvspace{9pt}%
+  \phantomsection\addcontentsline{toc}{part}{#1}%
+  \noindent{\color{cvpink}\cinzel\large\bfseries #1}\enskip
+  {\color{cvpink!45}\leaders\hrule height 0.6pt depth 0pt\hfill\null}\par
+  \nobreak\vspace{5pt}\@afterheading}
+\makeatother
+
+% ---------- helpers ----------
+\newcommand{\me}{\textbf{\color{cvpinkdark}Kim, S.}}
+\newcommand{\lnk}[2]{\href{#1}{\textcolor{cvpinkdark}{\small\faIcon{link}\,#2}}}
+\newcommand{\venue}[1]{{\cinzel\bfseries #1}}
+\newcommand{\badge}[1]{{\setlength{\fboxsep}{1.6pt}\colorbox{cvpink}{\textcolor{white}{\cinzel\footnotesize\bfseries #1}}}}
+\newcommand{\oral}{{\setlength{\fboxsep}{1.6pt}\colorbox{cvpinkdark}{\textcolor{white}{\cinzel\footnotesize\bfseries ORAL}}}}
+\newcommand{\status}[1]{{\setlength{\fboxsep}{1.6pt}\colorbox{cvpinklight}{\textcolor{cvpinkdark}{\cinzel\footnotesize\bfseries #1}}}}
+
+% figure in the left column, framed with a thin pink border
+\newlength{\figW}\setlength{\figW}{\dimexpr\hintscolumnwidth-5pt\relax}
+\newlength{\figH}\setlength{\figH}{2.5cm}
+% every figure sits in the same fixed-size frame; the image is fitted and centred inside it
+\newcommand{\figentry}[3][]{%
+  \cvitem{\raisebox{\dimexpr-\height+1.8ex\relax}{{\setlength{\fboxsep}{2pt}\setlength{\fboxrule}{0.6pt}\fcolorbox{cvpink!35}{white}{\parbox[c][\figH][c]{\figW}{\centering\includegraphics[width=\figW,height=\figH,keepaspectratio]{#2}}}}}}{#3}\vspace{4pt}}
+% sub-heading inside a section
+\newcommand{\pubsub}[1]{\cvitem{}{\textcolor{cvpinkdark}{\cinzel\bfseries #1}}\vspace{-2pt}}
+% small icon in the left column (patents, book)
+\newcommand{\iconentry}[2]{%
+  \cvitem{\raisebox{\dimexpr-\height+1.8ex\relax}{\includegraphics[width=0.95cm]{icons/#1}}}{#2}}
+
+\setlist[itemize]{leftmargin=1.1em,topsep=1pt,itemsep=0pt,parsep=0pt,label={\color{cvpink}\scriptsize$\triangleright$}}
+\newcommand{\entry}[4]{% date, bold heading, italic role, body
+  \cvitem{#1}{\textbf{#2}\newline \textit{\color{cvgray}#3}#4}}
+
+% ---------- personal data ----------
+\name{Seulgi}{Kim}
+\title{Ph.D. in ECE, Georgia Institute of Technology}
+\phone[mobile]{+1~(470)~920-8120}
+\email{seulgi.kim@gatech.edu}
+\homepage{skvictoria.github.io}
+\social[linkedin]{seulgi-kim-647743259}
+\social[googlescholar]{AumZXEQAAAAJ}
+
+\begin{document}
+\begin{center}
+  {\cinzel\fontsize{34}{38}\selectfont\bfseries Seulgi Kim}\\[6pt]
+  \small
+  \faIcon{phone}~+1 (470) 920-8120 \quad
+  \href{mailto:seulgi.kim@gatech.edu}{\faIcon{envelope}~seulgi.kim@gatech.edu} \quad
+  \href{https://skvictoria.github.io}{\faIcon{globe}~skvictoria.github.io} \quad
+  \href{https://www.linkedin.com/in/seulgi-kim-647743259/}{\faIcon{linkedin}~LinkedIn} \quad
+  \href{https://scholar.google.com/citations?user=AumZXEQAAAAJ&hl=en}{\faIcon{graduation-cap}~Google Scholar}
+\end{center}
+\vspace{-16pt}
+
+%==================================================
+\section{Research Interests}
+\noindent I study how to identify and steer multi-modal information that is under-utilized in vision-language models (VLMs).\par
+
+%==================================================
+\section{Education}
+\cvitem{Aug.~2024 -- Present}{\textbf{Ph.D. in Electrical and Computer Engineering}, minor in Teaching, \textit{Georgia Institute of Technology, Atlanta, GA, USA.}}
+\cvitem{Aug.~2023 -- Aug.~2024}{\textbf{M.S. in Electrical and Computer Engineering}, \textit{Georgia Institute of Technology, Atlanta, GA, USA.}}
+\cvitem{Mar.~2016 -- Feb.~2021}{\textbf{B.S. in Biosystems Engineering}, minor in Computer Science, \textit{Seoul National University, Seoul, Korea.}}
+
+%==================================================
+\section{Publications}
+
+\pubsub{Under Review}
+\figentry{cvpr2027.png}{\status{CVPR 2027 \textperiodcentered{} Submitted}\newline\textbf{TRIM: Tracing and Routing Information to Mitigate Hallucinations in Vision-Language Models.}\newline
+\me, AlRegib, G. \venue{CVPR} 2027.}
+
+\figentry{icassp2027_yu.png}{\status{ICASSP 2027 \textperiodcentered{} Submitted}\newline\textbf{Accelerating Ultra-Low-Bit Activation-Compressed Training via Signal-Propagation-Aware Initialization and Geometry-Conditioned Optimization.}\newline
+Yu, Y., \me, AlRegib, G. \venue{ICASSP} 2027.}
+
+\figentry{icassp2027_jiang.png}{\status{ICASSP 2027 \textperiodcentered{} Submitted}\newline\textbf{Modality Compensation via Explicit Audio-Visual Correspondence for Multi-Source Sound Localization.}\newline
+Jiang, T., \me, AlRegib, G., Anderson, D. \venue{ICASSP} 2027.}
+
+\pubsub{Conference \& Journal Papers}
+\figentry{geopid.png}{\badge{ICLR 2027}\newline\textbf{GeoPID: Decomposing and Steering Visual Information in Vision-Language Models.}\newline
+\me, Zhang, Z., Zhang, X., Ling, J., Shaw, R. International Conference on Learning Representations (\venue{ICLR}), 2027.
+\lnk{https://arxiv.org/pdf/2610.08401v1}{Paper} \lnk{https://skvictoria.github.io/papers/geopid}{Project}}
+
+\figentry{wacv2027.png}{\badge{WACV 2027} \oral\newline\textbf{Intent Makes the Difference: Intention Diffusion for Action Anticipation.}\newline
+\me, Prabhushankar, M., AlRegib, G. IEEE/CVF Winter Conference on Applications of Computer Vision (\venue{WACV}), 2027.
+\lnk{https://arxiv.org/abs/2612.03041}{Paper} \lnk{https://skvictoria.github.io/papers/wacv2027}{Project}}
+
+\figentry{darai.png}{\badge{DMLR 2026}\newline\textbf{Hierarchical and Multimodal Data for Daily Activity Understanding.}\newline
+Kaviani, G., Yarici, Y., \me, Prabhushankar, M., AlRegib, G., Solh, M., Patil, A. Journal of Data-centric Machine Learning Research (\venue{DMLR}), 2026.
+\lnk{https://arxiv.org/abs/2504.17696}{Paper} \lnk{https://youtu.be/ZZf4YPUEhyo?si=X_-JqNApeu5DcCtD}{Youtube} \lnk{https://alregib.ece.gatech.edu/software-and-datasets/darai-daily-activity-recordings-for-artificial-intelligence-and-machine-learning/}{Project}}
+
+\figentry{icip2026.png}{\badge{ICIP 2026}\newline\textbf{Information Router for Mitigating Modality Dominance in Vision-Language Models.}\newline
+\me, Prabhushankar, M., AlRegib, G. IEEE International Conference on Image Processing (\venue{ICIP}), 2026.
+\lnk{https://arxiv.org/abs/2604.16264}{Paper} \lnk{https://skvictoria.github.io/papers/poster_2026ICIP.pdf}{Poster}}
+
+\figentry{icassp2026.png}{\badge{ICASSP 2026}\newline\textbf{A Novel Automatic Framework for Speaker Drift Detection in Synthesized Speech.}\newline
+Huang, J., \me, Liu, Y., Shen, Y., Zhu, H., Tiwari, P., Rudinac, S., Kanoulas, E. IEEE International Conference on Acoustics, Speech, and Signal Processing (\venue{ICASSP}), 2026.
+\lnk{https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11464676}{Paper} \lnk{https://skvictoria.github.io/papers/ICASSP-2026_poster.pdf}{Poster}}
+
+\figentry{wacv2026.png}{\badge{WACV 2026}\newline\textbf{Countering Multi-modal Representation Collapse through Rank-targeted Fusion.}\newline
+\me, Kokilepersaud, K., Prabhushankar, M., AlRegib, G. IEEE/CVF Winter Conference on Applications of Computer Vision (\venue{WACV}), 2026.
+\lnk{https://arxiv.org/abs/2511.06450}{Paper} \lnk{https://youtu.be/pl16gFm4fKQ?si=bd1S5NU4DiF_4-49}{Youtube} \lnk{https://skvictoria.github.io/papers/wacv2026}{Project} \lnk{https://skvictoria.github.io/papers/20260221\%20WACV\%20Poster\%20-\%20rev\%20final.pdf}{Poster}}
+
+\figentry{icip2025.png}{\badge{ICIP 2025}\newline\textbf{Multi-level and Multi-modal Action Anticipation.}\newline
+\me, Kaviani, G., Prabhushankar, M., AlRegib, G. IEEE International Conference on Image Processing (\venue{ICIP}), 2025.
+\lnk{https://arxiv.org/abs/2506.02382}{Paper} \lnk{https://www.youtube.com/watch?v=4Ox2YzL1g0A}{Youtube} \lnk{https://alregib.ece.gatech.edu/multi-level-and-multi-modal-action-anticipation/}{Project} \lnk{https://skvictoria.github.io/papers/ICIP2025_Seulgi_ActionAnticipation_Poster-rev1.pdf}{Poster}}
+
+\figentry{hex.jpg}{\badge{WACV 2025} \oral\newline\textbf{HEX: Hierarchical Emergence Exploitation in Self-Supervised Algorithms.}\newline
+Kokilepersaud, K., \me, Prabhushankar, M., AlRegib, G. IEEE/CVF Winter Conference on Applications of Computer Vision (\venue{WACV}), 2025.
+\lnk{https://arxiv.org/pdf/2410.23200}{Paper} \lnk{https://youtu.be/f63WJuP1EAE?si=_2h4b_LXMsHZTD6w}{Youtube} \lnk{https://skvictoria.github.io/papers/WACV2025_HEX_Poster.pdf}{Poster}}
+
+\pubsub{Patents}
+\figentry{patent/position.pdf}{\badge{US Patent \textperiodcentered{} 2023}\newline\textbf{Apparatus and Method for Determining a Position of an Object outside a Vehicle.}\newline
+\textbf{\color{cvpinkdark}S.~Kim}, R.~Kang, M.~Son, H.~Woo, D.~Jeon. US 18/538,386.}
+
+\figentry{patent/roadfacility.pdf}{\badge{KR Patent \textperiodcentered{} 2023}\newline\textbf{Method and Apparatus for Multi-camera based Road Facility.}\newline
+\textbf{\color{cvpinkdark}S.~Kim}, M.~Son. KR 1020230178910.}
+
+\figentry{patent/height.pdf}{\badge{US Patent \textperiodcentered{} 2023}\newline\textbf{Apparatus for Determining a Height of an Object outside a Vehicle and a Method for the Same.}\newline
+R.~Kang, \textbf{\color{cvpinkdark}S.~Kim}, M.~Son, H.~Woo, D.~Jeon. US 18/505,816.}
+
+\figentry{patent/plate.pdf}{\badge{KR Patent \textperiodcentered{} 2023}\newline\textbf{Method and Apparatus for Determining Vehicle Location based on License Plate Recognition.}\newline
+\textbf{\color{cvpinkdark}S.~Kim}, R.~Kang, M.~Son, H.~Woo, D.~Jeon. KR 1020230087663.}
+
+\figentry{patent/position.pdf}{\badge{KR Patent \textperiodcentered{} 2023}\newline\textbf{Apparatus for Determining of Object Position outside Vehicle and Method Thereof.}\newline
+\textbf{\color{cvpinkdark}S.~Kim}, R.~Kang, M.~Son, H.~Woo, D.~Jeon. KR 1020230071042.}
+
+\figentry{patent/position.pdf}{\badge{KR Patent \textperiodcentered{} 2023}\newline\textbf{Apparatus for Determining of Object Position outside Vehicle and Method Thereof.}\newline
+R.~Kang, \textbf{\color{cvpinkdark}S.~Kim}, M.~Son, H.~Woo, D.~Jeon. KR 1020230062646.}
+
+\figentry{patent/pathpred.pdf}{\badge{US Patent \textperiodcentered{} 2023}\newline\textbf{Apparatus for Predicting a Driving Path of a Vehicle and a Method Thereof.}\newline
+\textbf{\color{cvpinkdark}S.~Kim}, Y.~Kang. US 18/142,677.}
+
+\figentry{patent/pathtrain.pdf}{\badge{US Patent \textperiodcentered{} 2023}\newline\textbf{Apparatus for Training a Path Prediction Model and a Method Thereof.}\newline
+\textbf{\color{cvpinkdark}S.~Kim}, Y.~Kang. US 18/136,687.}
+
+\figentry{patent/labelerr.pdf}{\badge{KR Patent \textperiodcentered{} 2023}\newline\textbf{Apparatus for Detecting Label Errors in Training Datasets and Method Thereof.}\newline
+\textbf{\color{cvpinkdark}S.~Kim}. KR 1020230025347.}
+
+\figentry{patent/pathpred.pdf}{\badge{KR Patent \textperiodcentered{} 2022}\newline\textbf{Apparatus for Predicting Driving Path of Vehicle and Method Thereof.}\newline
+\textbf{\color{cvpinkdark}S.~Kim}, Y.~Kang. KR 1020220145334.}
+
+\figentry{patent/pathtrain.pdf}{\badge{KR Patent \textperiodcentered{} 2022}\newline\textbf{Apparatus for Training Path Prediction Model and Method Thereof.}\newline
+\textbf{\color{cvpinkdark}S.~Kim}, Y.~Kang. KR 1020220145335.}
+
+\figentry{patent/seat.pdf}{\badge{KR Patent \textperiodcentered{} 2021}\newline\textbf{Method for Controlling Seat Position based Learning.}\newline
+Y.~Song, \textbf{\color{cvpinkdark}S.~Kim}, H.~Lee, K.~Nam. KR 1020210160162.}
+
+
+\pubsub{Book}
+\figentry{patent/book.pdf}{\badge{Book \textperiodcentered{} 2023}\newline\textbf{From the First to the Tenth Steps of Statistics (Across Mathematics, Computer Science, and Economics).}\newline
+\textbf{\color{cvpinkdark}S.~Kim}, J.~Park. Festbook, ISBN 979-11-92190-14-395140 (Vol.~1), Apr.~11, 2023.}
+
+%==================================================
+\section{Research Projects}
+
+\figentry{proj/finegrained.pdf}{\textbf{Can VLMs Understand Fine-grained Actions in Video?} \textit{Georgia Tech, Aug.~2025 -- Present}
+\begin{itemize}
+  \item Fine-tuned the VLM's chain-of-thought process with reinforcement learning for fine-grained action anticipation.
+  \item Designing reinforcement learning algorithms for capturing fine-grained actions in video.
+\end{itemize}}
+
+\figentry{proj/vla.pdf}{\textbf{Do Vision-Language-Action (VLA) Models Lack Basic Reasoning?} \textit{Georgia Tech, May~2025 -- Aug.~2025}
+\lnk{https://drive.google.com/file/d/12QuNw-sRrbsKot9Wjym1FjfflkV85GLg/view?usp=sharing}{PDF}
+\begin{itemize}
+  \item Co-fine-tuned VLA models on a mixture of VQA and robotics datasets to improve reasoning capabilities.
+  \item Evaluated on downstream robotics tasks in the LIBERO evaluation suite, improving action accuracy.
+\end{itemize}}
+
+\figentry{darai.png}{\textbf{DARai: Human Action Activity Dataset.} \textit{Georgia Tech, Aug.~2024 -- Apr.~2025}
+\lnk{https://alregib.ece.gatech.edu/software-and-datasets/darai-daily-activity-recordings-for-artificial-intelligence-and-machine-learning/}{Project}
+\begin{itemize}
+  \item Created a human activity dataset from scratch to support research on activity recognition and anticipation.
+\end{itemize}}
+
+\figentry{adas_yt.jpg}{\textbf{ADAS Production Car Development.} \textit{Hyundai Motor Company, Feb.~2021 -- Sep.~2023}
+\lnk{https://youtu.be/0W69PArCRMU?si=g_cOS_jBW1i3Whz-}{Youtube}
+\begin{itemize}
+  \item Tested, integrated, and embedded our team's AI models and detection algorithms into NVIDIA chips.
+  \item Rectified localization error and enhanced distance estimation using a single camera, slated for 2025 release.
+\end{itemize}}
+
+%==================================================
+\section{Work Experience}
+
+\entry{May~2026 -- Aug.~2026}{Amazon, Seattle, WA, USA}{Applied Scientist Intern}{%
+\begin{itemize}
+  \item Developed a VLM-as-a-judge model for Amazon Merch on Demand to evaluate the quality of t-shirt designs.
+  \item First-authored GeoPID (\textbf{ICLR} 2027) for enhancing visual modality utilization in VLMs. \lnk{https://arxiv.org/pdf/2610.08401v1}{Paper}
+\end{itemize}}
+
+\entry{May~2024 -- Aug.~2024}{Amazon, Austin, TX, USA}{Software Development Engineer (SDE) Intern}{%
+\begin{itemize}
+  \item Developed a generative AI model that auto-tags the root causes of 1000+ seller inquiries.
+  \item Built a chatbot used by 100+ AWS Partner Organization (APO) developers with the Claude 3 Sonnet LLM.
+  \item Fixed the team's PSF pipelines; identified root causes of failures and rolled the fixes out to production stages.
+\end{itemize}}
+
+\entry{Feb.~2021 -- Sep.~2023}{Hyundai Motor Company, Seoul, Korea}{Research Engineer, Autonomous Driving Software Development Team}{%
+\begin{itemize}
+  \item Represented real-world 3D structures to detect roads and road markers using a monocular camera and 3D geometry.
+  \item Responsible for the entire perception pipeline for the Level~4 self-driving pilot service, including dataset creation, neural network implementation, post-processing with 3D camera geometry, and evaluation. Launched on Hyundai Robo-Taxi, Robo-Shuttle, and Robo-Truck services. \lnk{https://youtu.be/0W69PArCRMU?si=g_cOS_jBW1i3Whz-}{Youtube}
+  \item Received 12 patents and an in-house conference award (Excellence Paper, Top~10, first author) for fusing LiDAR and camera modalities. \lnk{https://drive.google.com/file/d/1-UbqK10iwXC60Dq9u9iSxetAONY2zQSy/view}{Certificate}
+  \item Built a debugging monitor from scratch using Qt5 to communicate with embedded systems via TCP/IP.
+  \item Processed raw data acquired from camera, LiDAR, and CAN bus sensors to train AI models.
+\end{itemize}}
+
+%==================================================
+\section{Teaching Experience}
+\cvitem{Aug.~2026 -- Present}{\textbf{Volunteer Tutor}, \textit{Cristo Rey Atlanta Jesuit High School, Atlanta, GA}\newline Tutoring Integrated Math 1, 2, 3 and AP Precalculus for high school students. \lnk{https://www.cristoreyatlanta.org/}{Link}}
+\cvitem{Spring 2026, 2025}{\textbf{Graduate Teaching Fellow}, \textit{Georgia Institute of Technology}}
+\cvitem{Jan.~2024 -- Dec.~2024}{\textbf{Graduate Teaching Assistant}, \textit{Georgia Institute of Technology}
+\begin{itemize}
+  \item Developed ECE 2806 (AI First) course content from scratch for undergraduate students.
+  \item Lectured the ECE 2806 (AI First) lab and recitation classes for second-year undergraduate students.
+\end{itemize}}
+
+%==================================================
+\section{Invited Talks}
+\cvitem{Feb.~2027}{\textbf{Identifying and Selectively Steering Underutilized Modality Information in VLMs}\newline \textit{Center for Signal and Information Processing (CSIP) Seminar, Georgia Tech} \lnk{https://csip.ece.gatech.edu/spring-2027/}{Link}}
+\cvitem{Nov.~2025}{\textbf{Lessons from Twenty-modal Learning: Rank-targeted Fusion to Counter Modal Collapse}\newline \textit{ML4Seismic Industry Partners Meeting, Georgia Tech} \lnk{https://slim.gatech.edu/content/ml4seismic-partners-meeting-2025}{Link}}
+\cvitem{Nov.~2025}{\textbf{Multi-level and Multi-modal Action Anticipation}\newline \textit{IUCRC Industry Partners Meeting, Georgia Tech} \lnk{https://nsfahead.org/planning-meeting-nov-2025/}{Link}}
+\cvitem{Nov.~2024}{\textbf{Hierarchical Information Encoding for Action Anticipation using Multi-level Labels}\newline \textit{ML4Seismic Industry Partners Meeting, Georgia Tech} \lnk{https://slim.gatech.edu/content/ml4seismic-partners-meeting-2025}{Link}}
+\cvitem{Jun.~2017}{\textbf{SNU 42nd Colloquium: ``Where Does Hope Come From?''}\newline \textit{Hosted and moderated a live conversation, Seoul National University} \lnk{https://www.youtube.com/watch?v=yn_sOaCUBPw}{Link}}
+
+%==================================================
+\section{Mentoring}
+\cvitem{May~2026 -- Present}{\textbf{Yitian Yu}, \textit{B.S., Georgia Institute of Technology}\newline Research on ultra-low-bit activation-compressed training; paper under review at ICASSP 2027.}
+
+%==================================================
+\section{Honors and Awards}
+\cvitem{2026}{\textbf{IEEE WACV Travel Award} --- selected as a recipient of the Travel Award (\$525).}
+\cvitem{2026, 2025}{\textbf{IEEE ICIP Student Travel Award / IEEE SPS Travel Grant} --- 2026 (\$250) and 2025 (\$650).}
+\cvitem{Mar.~2025}{\textbf{GTA Excellence Award}, Georgia Tech Roger P. Webb Awards Program --- \$1,000 and a plaque as an outstanding GTA (Top~3). \lnk{https://ece.gatech.edu/news/2025/04/outstanding-students-staff-and-faculty-recognized-2025-roger-p-webb-awards}{Link}}
+\cvitem{Mar.~2025}{\textbf{Outstanding GTA Award}, Georgia Institute of Technology --- Outstanding GTA (Top~1) in the ECE department.}
+\cvitem{2021}{\textbf{Hyundai Idea Festival} --- Gold Prize; 2nd among 100+ teams.}
+\cvitem{2021}{\textbf{Hyundai Motor Group Conference} --- Top~10 Excellence Paper; first author.}
+\cvitem{2020}{\textbf{Research Scholar}, Hyundai Motor Company --- full tuition and stipend for 1 year; 30 undergraduates selected nationally every year. \lnk{https://drive.google.com/file/d/1JgirXhQLLBStehTv7Cd2qZtAxUVpWK3E/view}{Project demo}}
+\cvitem{2017 -- 2020}{\textbf{Merit-based Scholarship}, Seoul National University --- 7 semesters throughout the undergraduate program.}
+\cvitem{2020, 2018}{\textbf{SNU Agricultural Development Foundation Scholarship} --- \$1,000 per semester.}
+\cvitem{Spring 2020}{\textbf{SNU Na Yong In Foundation Scholarship} --- \$2,000 per semester.}
+\cvitem{2018}{\textbf{SNU Hope Scholarship} --- \$2,000 per semester.}
+\cvitem{2019}{\textbf{CALS Research Fellowship Program Certificate} --- real-time crop disease detection.}
+\cvitem{2019}{\textbf{SNU AGENC Fair} --- Bronze Prize; farming social-network application.}
+\cvitem{2017}{\textbf{SNU Debate Contest} --- Bronze Prize; Top~3 among 30+ teams.}
+
+%==================================================
+\section{Service}
+\cvitem{Session Chair}{ML4Seismic, Georgia Tech, 2025. \lnk{https://slim.gatech.edu/content/ml4seismic-partners-meeting-2025}{Link}}
+\cvitem{Reviewer}{\textbf{CVPR} 2027, 2026 \textperiodcentered{} \textbf{NeurIPS} 2026 \textperiodcentered{} \textbf{ECCV} 2026 \textperiodcentered{} \textbf{ICASSP} 2027 \textperiodcentered{} \textbf{ICIP} 2026, 2025\newline
+Workshops: \textbf{NeurIPS} JUDGe 2026 \textperiodcentered{} \textbf{ICML} FDGM 2026 \textperiodcentered{} \textbf{ICLR} DeLTa 2026}
+\cvitem{Vice President}{SNU Debate and Speech Club \textit{Acropolis}, Seoul National University, 2017 -- 2018.}
+
+%==================================================
+\section{Skills}
+\cvitem{Programming}{C++, Python, C, MATLAB, R, Java, OCaml}
+\cvitem{Deep Learning}{PyTorch, TensorFlow, TensorRT, Keras, CUDA Programming}
+\cvitem{Web \& Writing}{HTML, PHP, CSS, JavaScript, \LaTeX, Markdown, Git}
+\cvitem{Tools}{Open3D, CAN, TCP/IP, OpenMP, OpenGL, JIRA, Docker, Raspberry Pi, Arduino, Android Studio, SolidWorks}
+\cvitem{OS}{macOS, Ubuntu, Unix Command Line, Windows}
+
+\end{document}

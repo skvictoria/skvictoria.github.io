@@ -1,0 +1,26 @@
+\documentclass[border=3pt]{standalone}\input{common}\begin{document}\begin{tikzpicture}[font=\scriptsize]
+\path[use as bounding box] (0,0) rectangle (6.8,4.0);
+\foreach \c/\r in {0/0,1/0,2/0,0/1,1/1,2/1}{
+ \begin{scope}[shift={(0.25+\c*1.55,0.35+\r*1.75)}]
+ \fill[bll,rounded corners=2pt] (0,0) rectangle (1.4,1.5);
+ \fill[gr!25] (0,0) -- (0.5,0.55) -- (0.8,0.3) -- (1.4,0.9) -- (1.4,0) -- cycle;
+ \end{scope}}
+% good labels
+\foreach \c/\r/\t in {0/1/car,1/1/sign,2/0/car,0/0/person}{
+ \begin{scope}[shift={(0.25+\c*1.55,0.35+\r*1.75)}]
+ \draw[gn!70!black,thick] (0.3,0.35) rectangle (1.1,1.05); \node[fill=gn!70!black,text=white,font=\tiny\bfseries,inner sep=1pt,anchor=south west] at (0.3,1.05) {\t};
+ \end{scope}}
+\tcar{0.95}{2.8}{-90}{bl}
+% erroneous labels
+\begin{scope}[shift={(0.25+2*1.55,0.35+1.75)}]
+ \draw[rd,thick] (0.15,0.25) rectangle (0.75,0.8); \node[fill=rd,text=white,font=\tiny\bfseries,inner sep=1pt,anchor=south west] at (0.15,0.8) {truck?};
+ \fill[og] (0.95,0.5) -- (1.1,0.95) -- (1.25,0.5) -- cycle;
+\end{scope}
+\begin{scope}[shift={(0.25+1*1.55,0.35)}]
+ \draw[rd,thick,dashed] (0.2,0.2) rectangle (1.25,1.25); \node[fill=rd,text=white,font=\tiny\bfseries,inner sep=1pt,anchor=south west] at (0.2,1.25) {missing};
+ \fill[pu] (0.7,0.85) circle (0.1); \draw[pu,line width=1.5pt] (0.7,0.75) -- (0.7,0.45);
+\end{scope}
+% magnifier
+\draw[black!70,line width=2.5pt] (5.65,2.55) circle (0.42); \draw[black!70,line width=3.5pt,line cap=round] (5.95,2.25) -- (6.35,1.85);
+\node[circle,fill=rd,text=white,font=\scriptsize\bfseries,inner sep=1pt] at (6.45,3.6) {2};
+\end{tikzpicture}\end{document}

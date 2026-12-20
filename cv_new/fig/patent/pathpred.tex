@@ -1,0 +1,18 @@
+\documentclass[border=3pt]{standalone}\input{common}\begin{document}\begin{tikzpicture}[font=\scriptsize]
+\path[use as bounding box] (0,0) rectangle (6.8,4.0);
+\fill[gr!15] (0.2,0.6) rectangle (6.6,3.4);
+\draw[white,line width=1.5pt,dash pattern=on 8pt off 6pt] (0.2,1.53) -- (6.6,1.53) (0.2,2.47) -- (6.6,2.47);
+\draw[gr,line width=1.5pt] (0.2,0.6) -- (6.6,0.6) (0.2,3.4) -- (6.6,3.4);
+% history
+\foreach \x in {0.6,0.95,1.3,1.65}{\fill[bl!50] (\x,1.05) circle (0.05);}
+\tcar{2.15}{1.05}{-90}{bl}
+\fill[gr!60] (2.15,1.05) circle (0.0);
+\tcar{4.6}{2.0}{-90}{gr}
+\tcar{1.4}{2.95}{-90}{gr!70}
+% predictions
+\draw[-{Latex},pk,very thick] (2.5,1.05) .. controls (3.6,1.05) and (3.9,2.0) .. (5.3,2.0) node[right,font=\tiny\bfseries]{0.62};
+\draw[-{Latex},pk!60,thick,dashed] (2.5,1.05) -- (6.0,1.05) node[above left,font=\tiny\bfseries]{0.30};
+\draw[-{Latex},pk!35,thick,dashed] (2.5,1.05) .. controls (3.4,1.05) and (3.8,0.75) .. (4.4,0.75) node[right,font=\tiny\bfseries]{0.08};
+\node[font=\tiny\bfseries,bl] at (1.1,0.8) {history};
+\node[draw=pk,fill=white,rounded corners=2pt,font=\tiny\bfseries,text=pk] at (5.6,3.7) {predicted paths};
+\end{tikzpicture}\end{document}

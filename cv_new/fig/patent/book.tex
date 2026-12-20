@@ -1,0 +1,27 @@
+\documentclass[border=3pt]{standalone}\input{common}\begin{document}\begin{tikzpicture}[font=\scriptsize]
+\path[use as bounding box] (0,0) rectangle (6.8,4.0);
+\definecolor{br}{RGB}{140,100,80}
+% open book
+\fill[br!25] (0.3,0.35) .. controls (1.3,0.15) and (2.6,0.2) .. (3.4,0.45) .. controls (4.2,0.2) and (5.5,0.15) .. (6.5,0.35) -- (6.5,0.6) -- (0.3,0.6) -- cycle;
+\fill[white,draw=br,line width=1pt] (0.45,0.6) .. controls (1.4,0.45) and (2.6,0.5) .. (3.4,0.7) -- (3.4,3.7) .. controls (2.6,3.5) and (1.4,3.45) .. (0.45,3.6) -- cycle;
+\fill[white,draw=br,line width=1pt] (6.35,0.6) .. controls (5.4,0.45) and (4.2,0.5) .. (3.4,0.7) -- (3.4,3.7) .. controls (4.2,3.5) and (5.4,3.45) .. (6.35,3.6) -- cycle;
+% left page: staircase 1..10
+\foreach \i in {0,...,9}{
+  \fill[bl!\the\numexpr 25+\i*7\relax] (0.7+\i*0.24,0.8) rectangle (0.94+\i*0.24,0.95+\i*0.24);}
+\foreach \i/\l in {0/1,9/10}{\node[font=\tiny\bfseries,text=white] at (0.82+\i*0.24,0.88) {};}
+\node[font=\tiny\bfseries,text=bl] at (0.82,1.12) {1};
+\node[font=\tiny\bfseries,text=bl] at (3.0,3.32) {10};
+\fill[pk] (2.55,3.25) circle (0.09); \draw[pk,line width=1.5pt,line cap=round] (2.55,3.16) -- (2.55,2.98) (2.55,2.98) -- (2.48,2.84) (2.55,2.98) -- (2.62,2.84) (2.45,3.08) -- (2.65,3.1);
+% right page: bell curve + three domains
+\draw[gr!60] (3.7,1.95) -- (6.05,1.95);
+\fill[pk!20] (3.75,1.95) .. controls (4.5,1.98) and (4.6,3.25) .. (4.9,3.25) .. controls (5.2,3.25) and (5.3,1.98) .. (6.0,1.95) -- cycle;
+\draw[pk,thick] (3.75,1.95) .. controls (4.5,1.98) and (4.6,3.25) .. (4.9,3.25) .. controls (5.2,3.25) and (5.3,1.98) .. (6.0,1.95);
+\draw[pk,dashed] (4.9,1.95) -- (4.9,3.25); \node[text=pk,font=\tiny] at (5.05,3.4) {$\mu$};
+\node[draw=pu,fill=pu!12,rounded corners=2pt,text=pu!80!black,font=\scriptsize\bfseries,minimum width=0.62cm] at (4.0,1.25) {$\Sigma\!\int$};
+\node[draw=bl,fill=bll,rounded corners=2pt,text=bl,font=\scriptsize\bfseries,minimum width=0.62cm] at (4.85,1.25) {</>};
+\begin{scope}[shift={(5.42,0.98)}]
+ \draw[gn!70!black,fill=gn!12,rounded corners=2pt] (0,0) rectangle (0.62,0.54);
+ \fill[gn!70!black] (0.1,0.08) rectangle (0.18,0.22) (0.25,0.08) rectangle (0.33,0.32) (0.4,0.08) rectangle (0.48,0.44);
+\end{scope}
+\node[font=\tiny,text=gr] at (4.0,0.83) {Math}; \node[font=\tiny,text=gr] at (4.85,0.83) {CS}; \node[font=\tiny,text=gr] at (5.73,0.83) {Econ};
+\end{tikzpicture}\end{document}

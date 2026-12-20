@@ -1,0 +1,23 @@
+\documentclass[border=3pt]{standalone}\input{common}\begin{document}\begin{tikzpicture}[font=\scriptsize]
+\path[use as bounding box] (0,0) rectangle (6.8,4.0);
+\fill[gr!15] (0.2,0.2) rectangle (6.6,1.2); \draw[white,line width=1.5pt,dash pattern=on 8pt off 6pt] (0.2,0.7) -- (6.6,0.7);
+\car{0.5}{0.75}{0.75}{bl}
+\fill[og,opacity=0.16] (1.05,1.35) -- (3.6,3.9) -- (5.2,2.0) -- cycle;
+\fill[gn,opacity=0.14] (2.0,1.25) -- (6.6,3.4) -- (6.6,1.1) -- cycle;
+\cam{1.05}{1.35} \cam{2.0}{1.25}
+% traffic light
+\fill[gr] (3.95,1.2) rectangle (4.03,3.0); \fill[black!80,rounded corners=1.5pt] (3.82,3.0) rectangle (4.16,3.85);
+\fill[rd] (3.99,3.7) circle (0.09); \fill[og!60] (3.99,3.43) circle (0.09); \fill[gn!60] (3.99,3.16) circle (0.09);
+\draw[pk,thick] (3.72,2.92) rectangle (4.26,3.93);
+% warning sign
+\fill[gr] (5.55,1.2) rectangle (5.62,2.4); \fill[rd] (5.25,2.35) -- (5.58,2.95) -- (5.91,2.35) -- cycle; \fill[white] (5.35,2.42) -- (5.58,2.82) -- (5.81,2.42) -- cycle; \node[font=\tiny\bfseries] at (5.58,2.55) {!};
+\draw[gn!70!black,thick] (5.15,2.25) rectangle (6.0,3.05);
+% map tile
+\begin{scope}[shift={(0.35,2.3)}]
+ \draw[gr,fill=white,rounded corners=2pt] (0,0) rectangle (1.9,1.45);
+ \draw[gr!60,line width=2pt] (0.1,0.35) -- (1.8,0.35) (0.7,0.05) -- (0.9,1.35);
+ \fill[pk] (1.35,0.95) circle (0.1); \fill[pk] (1.25,0.92) -- (1.35,0.72) -- (1.45,0.92) -- cycle;
+ \fill[gn!70!black] (0.35,0.95) circle (0.07);
+ \node[font=\tiny\bfseries,gr] at (0.95,1.25) {HD map};
+\end{scope}
+\end{tikzpicture}\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=3pt]{standalone}\input{common}\begin{document}\begin{tikzpicture}[font=\scriptsize]
+\path[use as bounding box] (0,0) rectangle (6.8,4.0);
+\fill[gr!30] (0.3,0.3) rectangle (3.8,0.45); \fill[gr] (1.0,0.45) rectangle (2.6,0.6);
+% seat
+\fill[pu!75,rounded corners=4pt] (0.9,0.6) rectangle (2.7,1.05);
+\fill[pu!75,rounded corners=4pt,rotate around={-14:(1.0,1.0)}] (0.75,1.0) rectangle (1.2,2.9);
+\fill[pu!60,rounded corners=3pt] (0.55,2.85) rectangle (1.15,3.3);
+% driver silhouette
+\fill[black!25] (1.55,3.0) circle (0.25); \fill[black!25,rounded corners=4pt] (1.2,1.05) -- (1.35,2.65) -- (1.75,2.65) -- (1.85,1.6) -- (2.9,1.35) -- (3.2,0.5) -- (2.9,0.45) -- (2.6,1.05) -- cycle;
+% steering wheel
+\draw[black!60,line width=2.5pt] (3.5,2.2) ellipse (0.12 and 0.45); \draw[black!60,line width=2pt] (3.55,2.0) -- (4.1,1.3);
+% adjust arrows
+\draw[{Latex}-{Latex},pk,very thick] (0.9,0.15) -- (2.7,0.15);
+\draw[-{Latex},pk,very thick] (0.4,2.2) arc (160:230:0.8);
+\draw[{Latex}-{Latex},pk,very thick] (3.0,0.75) -- (3.0,1.25);
+% learning module
+\node[draw=bl,fill=bl,text=white,rounded corners=3pt,font=\bfseries,minimum width=1.4cm,minimum height=0.7cm] (m) at (5.5,2.9) {Learn};
+\node[draw=gr,fill=white,rounded corners=2pt,font=\tiny,align=left] (d) at (5.4,1.35) {height 172 cm\\ preferred: \#3\\ recline 22\textdegree};
+\draw[-{Latex},thick,gr] (d.north) -- (m.south);
+\draw[-{Latex},thick,pk] (m.west) .. controls (4.3,2.9) and (4.0,3.4) .. (2.2,3.4);
+\node[font=\tiny\bfseries,pk] at (3.3,3.65) {auto-adjust};
+\end{tikzpicture}\end{document}

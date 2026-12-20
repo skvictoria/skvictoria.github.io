@@ -1,0 +1,17 @@
+\documentclass[border=3pt]{standalone}\input{common}\begin{document}\begin{tikzpicture}[font=\scriptsize]
+\path[use as bounding box] (0,0) rectangle (6.8,4.0);
+
+\fill[gr!15] (0.2,0.2) rectangle (6.6,0.75);
+\car{0.4}{0.55}{0.85}{bl}
+\cam{1.65}{1.22}
+\fill[gr!70] (4.6,0.75) rectangle (4.8,3.5); \fill[gr!70] (6.0,0.75) rectangle (6.2,3.5);
+\fill[rd!80] (4.6,2.75) rectangle (6.2,3.05);
+\foreach \x in {4.8,5.2,5.6}{\fill[white] (\x,2.75) -- (\x+0.2,2.75) -- (\x+0.35,3.05) -- (\x+0.15,3.05) -- cycle;}
+\draw[pk,dashed,thick] (1.65,1.22) -- (4.6,2.75); \draw[pk,dashed,thick] (1.65,1.22) -- (4.6,0.78);
+\draw[{Latex}-{Latex},thick,pk] (4.3,0.78) -- node[left,font=\small\bfseries]{$h$} (4.3,2.75);
+\node[fill=white,inner sep=1pt,font=\scriptsize\bfseries,text=black!70] at (5.4,3.4) {2.6 m};
+\draw[black!60] (2.35,1.22) arc (0:28:0.7); \draw[black!60] (2.35,1.22) arc (0:-12:0.7);
+\node[text=black!70] at (2.65,1.6) {$\alpha$}; \node[text=black!70] at (2.65,1.02) {$\beta$};
+\draw[{Latex}-{Latex},gr] (1.65,0.42) -- node[below,font=\tiny]{distance $d$} (4.6,0.42);
+
+\end{tikzpicture}\end{document}
