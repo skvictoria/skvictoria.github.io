@@ -2,11 +2,6 @@
 layout: home
 title: Home
 ---
-<div id="top-right-buttons">
-  <a href="https://www.youtube.com/@wubbytalksAI" class="top-button"><i class="fab fa-youtube" aria-hidden="true"></i> @WubbyTalksAI</a>
-  <a href="https://seulgi-kim.tistory.com/" class="top-button">Blog</a>
-</div>
-
 <div id="intro-wrapper" class="l-text">
 	<div id="intro-title-wrapper">
 		<div id="intro-title-text-wrapper">
@@ -18,6 +13,7 @@ title: Home
 				{% endfor %}
 				<div id="everything-else" class="social-link">
 					<a href="/images/20261219_Resume.pdf"><div><i class="fa fa-portrait icon icon-right-space"></i>CV</div></a>
+					<a href="https://seulgi-kim.tistory.com/"><div><i class="fa fa-book icon icon-right-space"></i>Blog</div></a>
 				</div>
 			</div>
 			<h1 id="intro-title">Hi! I'm Seulgi Kim  </h1>

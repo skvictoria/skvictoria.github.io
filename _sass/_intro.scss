@@ -159,7 +159,8 @@ background-color: #e6e6e6;
 }
 
 #everything-else {
-	display: grid;
+	display: flex;
+	flex-direction: row;
 	// grid-template-columns: repeat(3, 1fr);
 	// margin-bottom: 1.5rem;
 }
