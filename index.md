@@ -12,7 +12,7 @@ title: Home
 					{% endif %}
 				{% endfor %}
 				<div id="everything-else" class="social-link">
-					<a href="/images/20261219_Resume.pdf"><div><i class="fa fa-portrait icon icon-right-space"></i>CV</div></a>
+					<a href="/images/20261223_Resume.pdf"><div><i class="fa fa-portrait icon icon-right-space"></i>CV</div></a>
 					<a href="https://seulgi-kim.tistory.com/"><div><i class="fa fa-book icon icon-right-space"></i>Blog</div></a>
 				</div>
 			</div>
