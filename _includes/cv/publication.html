@@ -6,7 +6,7 @@
 
 <div class="pub-entry">
 {% if pub.thumbnail %}
-<div class="pub-thumb">{% if pub.thumbnail-youtube %}<iframe src="https://www.youtube-nocookie.com/embed/{{ pub.thumbnail-youtube }}?autoplay=1&mute=1&loop=1&playlist={{ pub.thumbnail-youtube }}&controls=0&modestbranding=1&playsinline=1&rel=0" title="{{ pub.title }}" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" allowfullscreen></iframe>{% else %}<a href="{{ pub.url }}">{% if pub.thumbnail-video %}<video src="{{ pub.thumbnail-video }}" poster="{{ pub.thumbnail }}" autoplay muted loop playsinline preload="metadata"></video>{% else %}<img src="{{ pub.thumbnail }}" alt="" loading="lazy">{% endif %}</a>{% endif %}</div>
+<div class="pub-thumb">{% if pub.thumbnail-youtube %}<iframe src="https://www.youtube-nocookie.com/embed/{{ pub.thumbnail-youtube }}?autoplay=1&mute=1&loop=1&playlist={{ pub.thumbnail-youtube }}&controls=0&modestbranding=1&playsinline=1&rel=0{% if pub.thumbnail-youtube-start %}&start={{ pub.thumbnail-youtube-start }}{% endif %}" title="{{ pub.title }}" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" allowfullscreen></iframe>{% else %}<a href="{{ pub.url }}">{% if pub.thumbnail-video %}<video src="{{ pub.thumbnail-video }}" poster="{{ pub.thumbnail }}" autoplay muted loop playsinline preload="metadata"></video>{% else %}<img src="{{ pub.thumbnail }}" alt="" loading="lazy">{% endif %}</a>{% endif %}</div>
 {% endif %}
 <div class="pub-body">
 
